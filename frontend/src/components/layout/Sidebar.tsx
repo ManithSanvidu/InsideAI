@@ -16,9 +16,12 @@ export function Sidebar() {
 
   return (
     <>
-      {/* Mobile drawer overlay */}
+      {/* Mobile drawer overlay (only visible when open) */}
       <div
-        className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
+        className={[
+          "fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300",
+          sidebarOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
+        ].join(" ")}
         onClick={() => setSidebarOpen(false)}
         aria-hidden="true"
       />
